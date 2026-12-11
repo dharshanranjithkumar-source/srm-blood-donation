@@ -632,7 +632,9 @@
             </div>`;
             return;
         }
-
+         if (donors && donors.length > 0) {
+    console.log("Donor field names:", Object.keys(donors[0]));
+}
         if (!donors || donors.length === 0) {
             resultsEl.innerHTML = `<div class="msg-info">
                 No donors found for blood group <strong>${selectedBlood}</strong>.
