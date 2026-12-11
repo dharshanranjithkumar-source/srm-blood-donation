@@ -630,19 +630,19 @@
 
                     ${phoneHTML}
                   
-
-<div class="donor-actions">
-
-    <a href="registerdonoredit=true&id=${donor.id}"
-       class="edit-btn">
-        ✏️ Edit Details
-    </a>
-
-    <button
-        class="report-btn"
-        onclick="openReportForm('${donor.id}')">
-        🚩 Report Donor
-    </button>
+<div
+<button
+    type="button"
+    class="edit-btn"
+    onclick="openDonorForEdit('${donor.id}')">
+    ✏️ Edit Details
+</button>
+<button
+    type="button"
+    class="report-btn"
+    onclick="openReportForm('${donor.id}')">
+    🚩 Report Donor
+</button>
 
 </div>
 
