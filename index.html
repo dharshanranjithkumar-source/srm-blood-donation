@@ -490,20 +490,44 @@
         });
         document.getElementById(pageId).classList.add('active');
     }
-   function openDonorForEdit(donorId) {
-    console.log("Edit button clicked!");
-    console.log("Donor ID:", donorId);
+   async function openDonorForEdit(donorId) {
+    try {
+        const { data, error } = await db
+            .from('donors')
+            .select('*')
+            .eq('id', donorId)
+            .single();
 
-    const registerPage = document.getElementById('register');
+        if (error) throw error;
 
-    if (!registerPage) {
-        alert("Registration page not found!");
-        return;
+        editingDonorId = donorId;
+
+        document.getElementById('reg-name').value = data.name || '';
+        document.getElementById('reg-blood').value = data.blood_group || '';
+        document.getElementById('reg-age').value = data.age || '';
+        document.getElementById('reg-gender').value = data.gender || '';
+        document.getElementById('reg-phone').value = data.phone || '';
+        document.getElementById('reg-branch').value = data.branch || '';
+        document.getElementById('reg-department').value = data.department || '';
+        document.getElementById('reg-year').value = data.year || '';
+
+        document.getElementById('consent-public').checked =
+            data.public_search_consent || false;
+
+        document.getElementById('consent-phone').checked =
+            data.phone_sharing_consent || false;
+
+        document.getElementById('reg-submit-btn').textContent =
+            'Update Details';
+
+        document.getElementById('registerMessage').innerHTML = '';
+
+        showPage('register');
+
+    } catch (error) {
+        console.error('Edit error:', error);
+        alert('Unable to load donor details: ' + error.message);
     }
-
-    showPage('register');
-
-    console.log("Registration page opened successfully!");
 }
 
     // =========================================================
