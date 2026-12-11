@@ -629,6 +629,24 @@
                     <p>Year: ${donor.year}</p>
 
                     ${phoneHTML}
+                  
+
+<div class="donor-actions">
+
+    <a href="register.html?edit=true&id=${donor.id}"
+       class="edit-btn">
+        ✏️ Edit Details
+    </a>
+
+    <button
+        class="report-btn"
+        onclick="openReportForm('${donor.id}')">
+        🚩 Report Donor
+    </button>
+
+</div>
+
+</div>
 
                 </div>
             `;
