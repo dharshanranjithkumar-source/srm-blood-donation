@@ -661,7 +661,12 @@ function getDonorLocation() {
             submitBtn.textContent = 'Register Donor';
             return;
         }
-
+if (latitude === null || longitude === null) {
+    alert("Please detect your location before registering.");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Register Donor";
+    return;
+}
         const donor = {
             name: document.getElementById('reg-name').value.trim(),
             blood_group: document.getElementById('reg-blood').value,
