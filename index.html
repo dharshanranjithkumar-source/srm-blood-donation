@@ -584,6 +584,9 @@
     // =========================================================
     // ✅ DONOR REGISTRATION — saves to Supabase `donors` table
     // =========================================================
+   // Donor GPS coordinates
+let latitude = null;
+let longitude = null;
     let editingDonorId = null;
     async function registerDonor(event) {
         event.preventDefault();
