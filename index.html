@@ -693,6 +693,165 @@
         });
     }
 
+    
+// ==========================================
+// SRM HEALTH CARE - NEARBY DONOR SEARCH
+// ==========================================
+
+// Uses your existing Supabase client.
+// Change "supabase" below if your client has
+// a different variable name.
+
+let receiverLatitude = null;
+let receiverLongitude = null;
+
+
+// 1. GET RECEIVER LOCATION
+
+function detectReceiverLocation() {
+
+    if (!navigator.geolocation) {
+        alert("Your browser does not support GPS.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            receiverLatitude = position.coords.latitude;
+            receiverLongitude = position.coords.longitude;
+
+            alert("Your location detected successfully!");
+
+        },
+
+        function(error) {
+
+            alert("Please allow location access to find nearby donors.");
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000
+        }
+    );
+}
+
+
+// 2. FIND NEARBY DONORS
+
+async function findNearbyDonors() {
+
+    const bloodGroup =
+        document.getElementById("searchBloodGroup").value;
+
+    const radius =
+        Number(document.getElementById("searchRadius").value);
+
+    const results =
+        document.getElementById("nearbyDonorResults");
+
+    if (!bloodGroup) {
+        alert("Please select a blood group.");
+        return;
+    }
+
+    if (receiverLatitude === null || receiverLongitude === null) {
+        alert("Please detect your location first.");
+        return;
+    }
+
+    results.innerHTML = "Searching nearby donors...";
+
+    try {
+
+        const { data, error } = await supabase.rpc(
+            "search_nearby_donors",
+            {
+                p_blood_group: bloodGroup,
+                p_lat: receiverLatitude,
+                p_lng: receiverLongitude,
+                p_radius_km: radius
+            }
+        );
+
+        if (error) throw error;
+
+        results.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            results.innerHTML =
+                "<p>No matching donors found nearby.</p>";
+            return;
+        }
+
+        // Nearest donors first
+        data.sort((a, b) => a.distance_km - b.distance_km);
+
+        data.forEach((donor, index) => {
+
+            const card = document.createElement("div");
+            card.className = "donor-card";
+
+            const name = document.createElement("h3");
+            name.textContent = (index + 1) + ". " + donor.name;
+
+            const type = document.createElement("p");
+            type.textContent = "Category: " + donor.user_type;
+
+            const blood = document.createElement("p");
+            blood.textContent = "Blood Group: " + donor.blood_group;
+
+            const department = document.createElement("p");
+            department.textContent =
+                "Department: " + (donor.department || "Not available");
+
+            const area = document.createElement("p");
+            area.textContent =
+                "Location: " + (donor.area || "Not available") +
+                ", " + (donor.city || "Not available");
+
+            const distance = document.createElement("p");
+            distance.textContent =
+                "Distance: " +
+                Number(donor.distance_km).toFixed(2) + " KM";
+
+            card.append(name, type, blood, department, area, distance);
+
+            if (donor.phone) {
+
+                const call = document.createElement("a");
+
+                call.href = "tel:" + donor.phone;
+                call.textContent = "Call Donor";
+
+                card.appendChild(call);
+
+            } else {
+
+                const privacy = document.createElement("p");
+
+                privacy.textContent =
+                    "Phone number not shared.";
+
+                card.appendChild(privacy);
+            }
+
+            results.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Nearby donor search error:", error);
+
+        results.textContent =
+            "Unable to find donors: " + error.message;
+    }
+}
+
 </script>
 
 </body>
