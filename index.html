@@ -440,6 +440,25 @@
 
             </select>
 
+            <label>Search Radius</label>
+
+<select id="searchRadius">
+    <option value="5">5 KM</option>
+    <option value="10">10 KM</option>
+    <option value="25">25 KM</option>
+    <option value="50">50 KM</option>
+    <option value="100">100 KM</option>
+</select>
+
+<button type="button" onclick="detectReceiverLocation()">
+    Detect My Location
+</button>
+
+<button type="button" onclick="findNearbyDonors()">
+    Find Nearby Donors
+</button>
+
+<div id="nearbyDonorResults"></div>
             <button onclick="findDonors()">
                 Search Donors
             </button>
