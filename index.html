@@ -588,6 +588,46 @@
 let latitude = null;
 let longitude = null;
     let editingDonorId = null;
+   
+function getDonorLocation() {
+
+    const message = document.getElementById("locationMessage");
+
+    if (!navigator.geolocation) {
+        message.textContent = "GPS is not supported.";
+        return;
+    }
+
+    message.textContent = "Detecting location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            latitude = position.coords.latitude;
+            longitude = position.coords.longitude;
+
+            message.textContent =
+                "Location detected successfully!";
+
+        },
+
+        function(error) {
+
+            message.textContent =
+                "Unable to detect location. Please allow GPS access.";
+
+            console.error(error);
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000
+        }
+    );
+}
+
     async function registerDonor(event) {
         event.preventDefault();
 
