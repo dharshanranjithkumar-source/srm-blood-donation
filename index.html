@@ -566,12 +566,15 @@
     // Page navigation — unchanged from original
     // =========================================================
 
-    function showPage(pageId) {
-        document.querySelectorAll('.page').forEach(function(page) {
-            page.classList.remove('active');
-        });
-        document.getElementById(pageId).classList.add('active');
-    }
+   function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    window.scrollTo(0, 0);
+}
    async function openDonorForEdit(donorId) {
     try {
         const { data, error } = await db
