@@ -398,7 +398,49 @@
                     <option>Second Year</option>
                     <option>Third Year</option>
                 </select>
+           <!-- RESIDENTIAL ADDRESS -->
 
+<h3>Residential Address</h3>
+
+<label>House Number</label>
+<input type="text" id="house_no" placeholder="House Number" required>
+
+<label>Street</label>
+<input type="text" id="street" placeholder="Street Name" required>
+
+<label>Area</label>
+<input type="text" id="area" placeholder="Area" required>
+
+<label>City</label>
+<input type="text" id="city" placeholder="City" required>
+
+<label>District</label>
+<input type="text" id="district" placeholder="District" required>
+
+<label>State</label>
+<input type="text" id="state" placeholder="State" required>
+
+<label>Pincode</label>
+<input type="text" id="pincode" maxlength="6"
+       placeholder="Pincode" required>
+
+<button type="button" onclick="getDonorLocation()">
+    Detect My Location
+</button>
+
+<p id="locationMessage"></p>
+
+                <button type="submit" id="reg-submit-btn">
+                    Register Donor
+                </button>
+
+            </form>
+
+            <div id="registerMessage"></div>
+
+        </div>
+
+    </section>
                 <!-- ✅ Donor Consent Checkboxes -->
                 <div class="consent-group">
                     <p>🔒 Privacy Consent (Optional)</p>
