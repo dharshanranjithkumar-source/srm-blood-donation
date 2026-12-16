@@ -1052,7 +1052,7 @@ async function findNearbyDonors() {
 
     try {
 
-        const { data, error } = await supabase.rpc(
+        const { data, error } = await db.rpc(
             "search_nearby_donors",
             {
                 p_blood_group: bloodGroup,
