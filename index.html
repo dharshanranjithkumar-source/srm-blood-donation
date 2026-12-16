@@ -688,7 +688,14 @@
         page.classList.remove('active');
     });
 
-    document.getElementById(pageId).classList.add('active');
+    const targetPage = document.getElementById(pageId);
+
+if (!targetPage) {
+    console.error("Page not found:", pageId);
+    return;
+}
+
+targetPage.classList.add('active');
 
     window.scrollTo(0, 0);
 }
