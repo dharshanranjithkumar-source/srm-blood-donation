@@ -997,7 +997,10 @@ async function findNearbyDonors() {
         return;
     }
 
-    if 
+    if  (receiverLatitude === null || receiverLongitude === null) {
+        alert("Please detect your location first.");
+        return;
+    }
 // 1. GET RECEIVER LOCATION
 
 function detectReceiverLocation() {
@@ -1047,10 +1050,7 @@ function detectReceiverLocation() {
     );
 }
 
-    (receiverLatitude === null || receiverLongitude === null) {
-        alert("Please detect your location first.");
-        return;
-    }
+   
 
     results.innerHTML = "Searching nearby donors...";
 
