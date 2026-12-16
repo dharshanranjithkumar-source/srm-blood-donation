@@ -975,34 +975,6 @@ let receiverLongitude = null;
 
 
 // 1. GET RECEIVER LOCATION
-
-
-
-
-// 2. FIND NEARBY DONORS
-
-async function findNearbyDonors() {
-
-    const bloodGroup =
-        document.getElementById("searchBlood").value;
-
-    const radius =
-        Number(document.getElementById("searchRadius").value);
-
-    const results =
-        document.getElementById("nearbyDonorResults");
-
-    if (!bloodGroup) {
-        alert("Please select a blood group.");
-        return;
-    }
-
-    if  (receiverLatitude === null || receiverLongitude === null) {
-        alert("Please detect your location first.");
-        return;
-    }
-// 1. GET RECEIVER LOCATION
-
 function detectReceiverLocation() {
 
     if (!navigator.geolocation) {
@@ -1050,7 +1022,31 @@ function detectReceiverLocation() {
     );
 }
 
-   
+
+
+
+// 2. FIND NEARBY DONORS
+
+async function findNearbyDonors() {
+
+    const bloodGroup =
+        document.getElementById("searchBlood").value;
+
+    const radius =
+        Number(document.getElementById("searchRadius").value);
+
+    const results =
+        document.getElementById("nearbyDonorResults");
+
+    if (!bloodGroup) {
+        alert("Please select a blood group.");
+        return;
+    }
+
+    if  (receiverLatitude === null || receiverLongitude === null) {
+        alert("Please detect your location first.");
+        return;
+    }
 
     results.innerHTML = "Searching nearby donors...";
 
