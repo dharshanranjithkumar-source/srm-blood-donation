@@ -1039,7 +1039,8 @@ function detectReceiverLocation() {
         }
     );
 }
-(receiverLatitude === null || receiverLongitude === null) {
+
+    (receiverLatitude === null || receiverLongitude === null) {
         alert("Please detect your location first.");
         return;
     }
@@ -1067,7 +1068,7 @@ function detectReceiverLocation() {
                 "<p>No matching donors found nearby.</p>";
             return;
         }
-
+    }
         // Nearest donors first
 data.sort((a, b) =>
     Number(a.distance_km) - Number(b.distance_km)
