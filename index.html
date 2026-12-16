@@ -969,36 +969,7 @@ let receiverLongitude = null;
 
 // 1. GET RECEIVER LOCATION
 
-function detectReceiverLocation() {
 
-    if (!navigator.geolocation) {
-        alert("Your browser does not support GPS.");
-        return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-
-        function(position) {
-
-            receiverLatitude = position.coords.latitude;
-            receiverLongitude = position.coords.longitude;
-
-            alert("Your location detected successfully!");
-
-        },
-
-        function(error) {
-
-            alert("Please allow location access to find nearby donors.");
-
-        },
-
-        {
-            enableHighAccuracy: true,
-            timeout: 15000
-        }
-    );
-}
 
 
 // 2. FIND NEARBY DONORS
@@ -1019,7 +990,56 @@ async function findNearbyDonors() {
         return;
     }
 
-    if (receiverLatitude === null || receiverLongitude === null) {
+    if 
+// 1. GET RECEIVER LOCATION
+
+function detectReceiverLocation() {
+
+    if (!navigator.geolocation) {
+        alert("Your browser does not support GPS.");
+        return;
+    }
+
+    alert("Please allow location access when your browser asks.");
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            receiverLatitude = position.coords.latitude;
+            receiverLongitude = position.coords.longitude;
+
+            console.log("Receiver Latitude:", receiverLatitude);
+            console.log("Receiver Longitude:", receiverLongitude);
+
+            alert("Your location detected successfully!");
+
+        },
+
+        function(error) {
+
+            console.error("GPS Error:", error);
+
+            if (error.code === 1) {
+                alert("Location permission denied. Please allow location access.");
+            } 
+            else if (error.code === 2) {
+                alert("Your current location is unavailable.");
+            } 
+            else if (error.code === 3) {
+                alert("Location request timed out. Try again.");
+            }
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 20000,
+            maximumAge: 0
+        }
+    );
+}
+(receiverLatitude === null || receiverLongitude === null) {
         alert("Please detect your location first.");
         return;
     }
@@ -1049,8 +1069,9 @@ async function findNearbyDonors() {
         }
 
         // Nearest donors first
-        data.sort((a, b) => a.distance_km - b.distance_km);
-
+data.sort((a, b) =>
+    Number(a.distance_km) - Number(b.distance_km)
+);
         data.forEach((donor, index) => {
 
             const card = document.createElement("div");
