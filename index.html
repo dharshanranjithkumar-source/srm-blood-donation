@@ -903,6 +903,9 @@ public_search_consent: publicConsent,
     async function findDonors() {
         const selectedBlood = document.getElementById('searchBlood').value;
         const resultsEl     = document.getElementById('donorResults');
+        const district = document.getElementById('searchDistrict').value.trim();
+const city = document.getElementById('searchCity').value.trim();
+        
 
         resultsEl.innerHTML = '';
 
@@ -913,8 +916,17 @@ public_search_consent: publicConsent,
 
         resultsEl.innerHTML = '<div class="msg-info">🔍 Searching donors...</div>';
 
-        let query = db.from('public_donors').select('*').eq('blood_group', selectedBlood);
+let query = db.from('public_donors')
+    .select('*')
+    .eq('blood_group', selectedBlood);
 
+if (district) {
+    query = query.ilike('district', district);
+}
+
+if (city) {
+    query = query.ilike('city', city);
+}
         const { data: donors, error } = await query;
 
         if (error) {
