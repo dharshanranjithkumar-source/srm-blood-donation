@@ -227,10 +227,21 @@
         }
         /* FIND BLOOD PAGE - LEFT SIDE FILTERS */
 
+/* FIND BLOOD LEFT SIDE PANEL */
+
 #find .form-box {
-    width: 320px;
-    margin: 20px 0 20px 20px;
+    width: 350px;
+    max-width: 100%;
+    margin: 20px;
+    padding: 25px;
+    box-sizing: border-box;
     min-height: 400px;
+}
+
+#find input,
+#find select {
+    width: 100%;
+    box-sizing: border-box;
 }
     </style>
 </head>
@@ -599,6 +610,13 @@
         <div class="form-box">
 
             <h2>Find Blood Donors</h2>
+            <label>District</label>
+<input type="text" id="searchDistrict"
+       placeholder="Enter District Name">
+
+<label>City</label>
+<input type="text" id="searchCity"
+       placeholder="Enter City Name">
 
             <label>Select Blood Group</label>
 
