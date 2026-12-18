@@ -610,13 +610,68 @@
         <div class="form-box">
 
             <h2>Find Blood Donors</h2>
-            <label>District</label>
-<input type="text" id="searchDistrict"
-       placeholder="Enter District Name">
+           <label>District</label>
+<input
+    type="text"
+    id="searchDistrict"
+    list="tnDistrictList"
+    placeholder="Type or select district"
+    autocomplete="off"
+>
+
+<datalist id="tnDistrictList">
+    <option value="Ariyalur">
+    <option value="Chengalpattu">
+    <option value="Chennai">
+    <option value="Coimbatore">
+    <option value="Cuddalore">
+    <option value="Dharmapuri">
+    <option value="Dindigul">
+    <option value="Erode">
+    <option value="Kallakurichi">
+    <option value="Kancheepuram">
+    <option value="Kanniyakumari">
+    <option value="Karur">
+    <option value="Krishnagiri">
+    <option value="Madurai">
+    <option value="Mayiladuthurai">
+    <option value="Nagapattinam">
+    <option value="Namakkal">
+    <option value="Nilgiris">
+    <option value="Perambalur">
+    <option value="Pudukkottai">
+    <option value="Ramanathapuram">
+    <option value="Ranipet">
+    <option value="Salem">
+    <option value="Sivaganga">
+    <option value="Tenkasi">
+    <option value="Thanjavur">
+    <option value="Theni">
+    <option value="Thoothukudi">
+    <option value="Tiruchirappalli">
+    <option value="Tirunelveli">
+    <option value="Tirupathur">
+    <option value="Tiruppur">
+    <option value="Tiruvallur">
+    <option value="Tiruvannamalai">
+    <option value="Tiruvarur">
+    <option value="Vellore">
+    <option value="Viluppuram">
+    <option value="Virudhunagar">
+</datalist>
 
 <label>City</label>
-<input type="text" id="searchCity"
-       placeholder="Enter City Name">
+<input
+    type="text"
+    id="searchCity"
+    list="tnCityList"
+    placeholder="Type or select city"
+    autocomplete="off"
+>
+
+<datalist id="tnCityList"></datalist>
+
+<p id="locationSuggestionMessage"></p>
 
             <label>Select Blood Group</label>
 
