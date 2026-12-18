@@ -1227,7 +1227,125 @@ data.sort((a, b) =>
             "Unable to find donors: " + error.message;
     }
 }
+// ======================================
+// TAMIL NADU DISTRICT AND CITY SUGGESTIONS
+// ======================================
 
+const districtField = document.getElementById("searchDistrict");
+const cityField = document.getElementById("searchCity");
+const cityDatalist = document.getElementById("tnCityList");
+const locationMsg = document.getElementById("locationSuggestionMessage");
+
+// Load cities from Supabase
+async function loadTnCities() {
+
+    const { data, error } = await db
+        .from("tn_locations")
+        .select("district, city");
+
+    if (error) {
+        console.error("City loading error:", error);
+        return;
+    }
+
+    window.tnCityRecords = data || [];
+
+    updateCitySuggestions();
+}
+
+// Show cities belonging to selected district
+function updateCitySuggestions() {
+
+    const district = districtField.value.trim().toLowerCase();
+
+    cityDatalist.innerHTML = "";
+
+    if (!district) return;
+
+    const cities = (window.tnCityRecords || [])
+        .filter(item =>
+            item.district.toLowerCase() === district
+        )
+        .map(item => item.city);
+
+    [...new Set(cities)].forEach(city => {
+
+        const option = document.createElement("option");
+        option.value = city;
+
+        cityDatalist.appendChild(option);
+
+    });
+}
+
+// Clear city when district changes
+districtField.addEventListener("change", function () {
+
+    cityField.value = "";
+    updateCitySuggestions();
+
+});
+
+// Update suggestions while typing district
+districtField.addEventListener("input", function () {
+
+    cityField.value = "";
+    updateCitySuggestions();
+
+});
+
+// Save a new city automatically
+cityField.addEventListener("change", async function () {
+
+    const district = districtField.value.trim();
+    const city = cityField.value.trim();
+
+    locationMsg.textContent = "";
+
+    if (!district || !city) return;
+
+    const validDistrict = [...document.querySelectorAll(
+        "#tnDistrictList option"
+    )].some(option =>
+        option.value.toLowerCase() === district.toLowerCase()
+    );
+
+    if (!validDistrict) {
+        locationMsg.textContent = "Please select a valid Tamil Nadu district.";
+        cityField.value = "";
+        return;
+    }
+
+    const alreadyExists = (window.tnCityRecords || []).some(item =>
+        item.district.toLowerCase() === district.toLowerCase() &&
+        item.city.toLowerCase() === city.toLowerCase()
+    );
+
+    if (alreadyExists) return;
+
+    const { error } = await db
+        .from("tn_locations")
+        .insert([{
+            district: district,
+            city: city
+        }]);
+
+    if (error) {
+
+        locationMsg.textContent = "Unable to add city. Please try again.";
+        console.error(error);
+        return;
+
+    }
+
+    locationMsg.textContent = "New city added successfully!";
+
+    await loadTnCities();
+
+});
+
+// Initial load
+loadTnCities();
 </script>
 
 
